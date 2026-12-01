@@ -23,8 +23,8 @@ namespace Simpleton {
         unsigned int wWidth, wHeight;
         std::string windowName;
 
+        float tickTimeAccumulator = 0.0f;
         cTimer gameLoopTimer;
-        float deltaT = 0.0f;
         cTimer fpsTimer;
         unsigned int fpsCount = 0;
         unsigned int framesPerSecond = 0;

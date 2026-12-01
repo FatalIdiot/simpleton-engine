@@ -1,3 +1,5 @@
+#include "appConfigs.hpp"
+
 #include "simpleton/cApp.hpp"
 #include "./AppImpl.hpp"
 #include "../util/cLog.hpp"
@@ -93,15 +95,19 @@ namespace Simpleton {
             OnInit();
             
             while(mpImplem->isInternalRunning) {
+                mpImplem->tickTimeAccumulator += mpImplem->gameLoopTimer.Elapsed();
+
                 mpImplem->renderManager->PrepareFrame();
 
-                CApp::OnUpdate(mpImplem->deltaT);
-                OnUpdate(mpImplem->deltaT);
+                while(mpImplem->tickTimeAccumulator > gTickTime) {
+                    CApp::OnUpdate(gTickTime);
+                    OnUpdate(gTickTime);
 
-                mpImplem->renderManager->RenderFrame();
+                    mpImplem->renderManager->RenderFrame();
 
-                // Get delta time and frames per second
-                mpImplem->deltaT = mpImplem->gameLoopTimer.Elapsed();
+                    mpImplem->tickTimeAccumulator -= gTickTime;
+                }
+
                 mpImplem->fpsCount++;
                 mpImplem->engineTicks++;
                 if(mpImplem->fpsTimer.GetPassedTime() >= 1.0f) {

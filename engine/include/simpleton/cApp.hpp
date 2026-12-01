@@ -8,7 +8,6 @@
 
 #include <memory>
 #include <string>
-#include <map>
 
 namespace Simpleton {
     class CApp {
