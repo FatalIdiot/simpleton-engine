@@ -23,10 +23,13 @@ class SandboxApp : public Simpleton::CApp, public Simpleton::IEventHandler {
             }
 
         void HandleEvent(const Simpleton::IEvent &event) {
-            if(event.mType == Simpleton::EventType::WINDOWCLOSE) {
-                Shutdown();
-            } else if(event.mType == Simpleton::EventType::SECONDPASSED) {
-                mWindowManager->SetTitle("FPS: " + std::to_string(GetFPS()));
+            switch(event.mType) {
+                case Simpleton::EventType::WINDOWCLOSE:
+                    Shutdown();
+                    return;
+                case Simpleton::EventType::SECONDPASSED:
+                    mWindowManager->SetTitle("FPS: " + std::to_string(GetFPS()));
+                    return;
             }
         }
 
