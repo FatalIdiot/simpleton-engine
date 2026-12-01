@@ -2,8 +2,6 @@
 
 #include "simpleton/events/iEvent.hpp"
 
-const std::string EVENT_TYPE_MOUSEMOVE = "MOUSEMOVE";
-
 namespace Simpleton {
     class CEventMouseMove : public IEvent {
         public:
@@ -11,7 +9,7 @@ namespace Simpleton {
             CEventMouseMove(double x, double y) :
                 x(x), y(y) 
             {
-                mType = EVENT_TYPE_MOUSEMOVE;
+                mType = EventType::MOUSEMOVE;
             };
 
             double x, y;

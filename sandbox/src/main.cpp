@@ -4,6 +4,7 @@
 #include <simpleton/inputDefines.hpp>
 #include <simpleton/cApp.hpp>
 
+#include <simpleton/events/iEvent.hpp>
 #include <simpleton/events/iEventHandler.hpp>
 #include <simpleton/events/cEventWindowClose.hpp>
 #include <simpleton/events/cEventSecondPassed.hpp>
@@ -22,9 +23,9 @@ class SandboxApp : public Simpleton::CApp, public Simpleton::IEventHandler {
             }
 
         void HandleEvent(const Simpleton::IEvent &event) {
-            if(event.mType == EVENT_TYPE_WINDOWCLOSE) {
+            if(event.mType == Simpleton::EventType::WINDOWCLOSE) {
                 Shutdown();
-            } else if(event.mType == EVENT_TYPE_SECONDPASSED) {
+            } else if(event.mType == Simpleton::EventType::SECONDPASSED) {
                 mWindowManager->SetTitle("FPS: " + std::to_string(GetFPS()));
             }
         }

@@ -2,8 +2,6 @@
 
 #include "simpleton/events/iEvent.hpp"
 
-const std::string EVENT_TYPE_KEYPRESS = "KEYPRESS";
-
 namespace Simpleton {
     class CEventKeyPress : public IEvent {
         public:
@@ -11,7 +9,7 @@ namespace Simpleton {
             CEventKeyPress(int keyCode) :
                 mKeyCode(keyCode) 
             {
-                mType = EVENT_TYPE_KEYPRESS;
+                mType = EventType::KEYPRESS;
             };
 
             int mKeyCode = 0;

@@ -27,7 +27,7 @@ namespace Simpleton {
     };
 
     void CInputManager::HandleEvent(const IEvent &event) {
-        if(event.mType == EVENT_TYPE_KEYPRESS) {
+        if(event.mType == EventType::KEYPRESS) {
             const CEventKeyPress *pressEvent = EventCast<CEventKeyPress>(event);
             for (const auto& [key, func] : mBindings) {
                 if(pressEvent->mKeyCode == key) {
@@ -35,7 +35,7 @@ namespace Simpleton {
                     func();
                 }
             }
-        } else if(event.mType == EVENT_TYPE_MOUSEMOVE) {
+        } else if(event.mType == EventType::MOUSEMOVE) {
             const CEventMouseMove *mouseMoveEvent = EventCast<CEventMouseMove>(event);
             mouseX = mouseMoveEvent->x;
             mouseY = mouseMoveEvent->y;

@@ -1,12 +1,21 @@
 #pragma once
 
-#include <string>
-
 namespace Simpleton {
+    enum class EventType {
+        KEYPRESS,
+        KEYRELEASE,
+        MOUSEMOVE,
+        MOUSEPRESS,
+        MOUSERELEASE,
+        MOUSESCROLL,
+        SECONDPASSED,
+        WINDOWCLOSE
+    };
+
     class IEvent {
         public:
             virtual ~IEvent() = default;
-            std::string mType;
+            EventType mType;
     };
 
     template<typename T>

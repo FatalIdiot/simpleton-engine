@@ -2,8 +2,6 @@
 
 #include "simpleton/events/iEvent.hpp"
 
-const std::string EVENT_TYPE_MOUSERELEASE = "MOUSERELEASE";
-
 namespace Simpleton {
     class CEventMouseRelease : public IEvent {
         public:
@@ -11,7 +9,7 @@ namespace Simpleton {
             CEventMouseRelease(int buttonCode) :
                 mButtonCode(buttonCode) 
             {
-                mType = EVENT_TYPE_MOUSERELEASE;
+                mType = EventType::MOUSERELEASE;
             };
 
             int mButtonCode = 0;
