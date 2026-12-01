@@ -6,8 +6,6 @@
 
 #include <simpleton/events/iEvent.hpp>
 #include <simpleton/events/iEventHandler.hpp>
-#include <simpleton/events/cEventWindowClose.hpp>
-#include <simpleton/events/cEventSecondPassed.hpp>
 
 const unsigned int WIN_WIDTH = 800;
 const unsigned int WIN_HEIGHT = 600;

@@ -7,10 +7,7 @@
 
 #include "./iManagerInternal.hpp"
 #include "simpleton/managers/iWindowManager.hpp"
-
 #include "simpleton/util/primitives/point.hpp"
-#include "simpleton/util/primitives/triangle.hpp"
-#include "simpleton/util/primitives/rect.hpp"
 
 typedef struct GLFWwindow GLFWwindow;
 
