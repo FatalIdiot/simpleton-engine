@@ -72,4 +72,8 @@ namespace Simpleton {
             mWidth, mHeight
         };
     }
+
+    void CWindowManager::SetTitle(std::string title) {
+        glfwSetWindowTitle(mWindow, title.c_str());
+    }
 }

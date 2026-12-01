@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 #include "../util/cLog.hpp"
 #include "../core/cDependencyResolver.hpp"
 
@@ -25,6 +27,8 @@ namespace Simpleton
 
             GLFWwindow* GetWindow();
             Point<unsigned int> GetWindowSize();
+
+            void SetTitle(std::string title);
 
         private:
             unsigned int mWidth, mHeight;
