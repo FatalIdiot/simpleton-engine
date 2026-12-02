@@ -73,6 +73,8 @@ namespace Simpleton {
         mpImplem->eventManager->OnUpdate();
     }
 
+    void CApp::OnRender() {}
+
     void CApp::Shutdown() {
         *mpImplem->logger << "Shutting engine down...\n";
         mpImplem->isExternalRunning = false;
@@ -98,15 +100,20 @@ namespace Simpleton {
                 mpImplem->tickTimeAccumulator += mpImplem->gameLoopTimer.Elapsed();
 
                 while(mpImplem->tickTimeAccumulator > gTickTime) {
-                    mpImplem->renderManager->PrepareFrame();
+                    // mpImplem->renderManager->PrepareFrame();
 
                     CApp::OnUpdate(gTickTime);
                     OnUpdate(gTickTime);
 
-                    mpImplem->renderManager->RenderFrame();
+                    // mpImplem->renderManager->RenderFrame();
                     
                     mpImplem->tickTimeAccumulator -= gTickTime;
                 }
+
+                mpImplem->renderManager->PrepareFrame();
+                CApp::OnRender();
+                OnRender();
+                mpImplem->renderManager->RenderFrame();
 
                 mpImplem->fpsCount++;
                 mpImplem->engineTicks++;

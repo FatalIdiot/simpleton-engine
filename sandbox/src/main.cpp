@@ -40,7 +40,9 @@ class SandboxApp : public Simpleton::CApp, public Simpleton::IEventHandler {
         void OnUpdate(float dt) override {
             if(rotationEnabled)
                 rotationAng += 90.0f * dt;
+        }
 
+        void OnRender() override {
             mRenderManager->FillTriangle(
                 {{0, 0}, {WIN_WIDTH, 0}, {0, WIN_HEIGHT}}, 
                 {0.0f, 1.0f, 0.0f, 1.0f}, 

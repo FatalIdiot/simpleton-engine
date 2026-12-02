@@ -33,6 +33,7 @@ namespace Simpleton {
         protected:
             virtual void OnInit();
             virtual void OnUpdate(float dt);
+            virtual void OnRender();
             virtual void OnDestroy();
 
         private:
