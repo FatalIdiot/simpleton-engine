@@ -98,14 +98,12 @@ namespace Simpleton {
             
             while(mpImplem->isInternalRunning) {
                 mpImplem->tickTimeAccumulator += mpImplem->gameLoopTimer.Elapsed();
+                if(mpImplem->tickTimeAccumulator > gMaxTicksTime)
+                    mpImplem->tickTimeAccumulator = gMaxTicksTime;
 
                 while(mpImplem->tickTimeAccumulator > gTickTime) {
-                    // mpImplem->renderManager->PrepareFrame();
-
                     CApp::OnUpdate(gTickTime);
                     OnUpdate(gTickTime);
-
-                    // mpImplem->renderManager->RenderFrame();
                     
                     mpImplem->tickTimeAccumulator -= gTickTime;
                 }
