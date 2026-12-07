@@ -9,7 +9,6 @@ namespace Simpleton {
     bool CInputManager::OnInit(std::shared_ptr<CDependencyResolver> depResolver) {
         mpLogger = depResolver->GetLogger();
         *mpLogger << "Input Manager init...\n";
-        mWindow = depResolver->GetWindowManager()->GetWindow();
 
         *mpLogger << "Inputs initialized.\n";
         mIsInitialized = true;

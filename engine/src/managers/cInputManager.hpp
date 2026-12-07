@@ -33,7 +33,6 @@ namespace Simpleton {
             double mouseX = 0, mouseY = 0;
 
             std::shared_ptr<CLogger> mpLogger;
-            GLFWwindow *mWindow;
 
             // Store input binding from game before manager is initialized
             std::map<int, std::function<void()>> mStoredBindings;
