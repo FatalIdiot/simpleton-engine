@@ -16,13 +16,14 @@ namespace Simpleton {
         for (const auto& [key, func] : mStoredBindings) {
             AddBinding(key, func);
         }
-        mStoredBindings.clear();
+        // mStoredBindings.clear();
         *mpLogger << "Input bindings added from storage.\n";
 
         return true;
     };
     void CInputManager::OnDestroy() {
         *mpLogger << "Window Manager destroy...\n";
+        mBindings.clear();
     };
 
     void CInputManager::HandleEvent(const IEvent &event) {

@@ -22,11 +22,12 @@ namespace Simpleton {
 
             void CastEvent(const IEvent& event);
             void RegisterHandler(IEventHandler *handler) override;
+            void ClearHandlers() override;
 
         private:
             std::shared_ptr<CLogger> mpLogger;
             GLFWwindow *mWindow;
 
-            std::vector<IEventHandler*> eventHandlers;
+            std::vector<IEventHandler*> mEventHandlers;
     };
 }

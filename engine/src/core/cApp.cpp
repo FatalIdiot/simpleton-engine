@@ -40,14 +40,12 @@ namespace Simpleton {
     };
     CApp::~CApp() {};
 
-    void CApp::OnInit() {
+    bool CApp::OnInit() {
         *mpImplem->logger << "Engine init...\n";
-        mpImplem->isInternalRunning = true;
+        mpImplem->isInternalRunning = true; 
 
         mpImplem->windowManager->OnInit(mpImplem->wWidth, mpImplem->wHeight, mpImplem->windowName, mpImplem->depResolver);
-        
         glfwSetWindowUserPointer(mpImplem->windowManager->GetWindow(), mpImplem->depResolver.get());
-        
         mpImplem->eventManager->OnInit(mpImplem->depResolver);
         mpImplem->inputManager->OnInit(mpImplem->depResolver);
         mpImplem->resourceManager->OnInit(mpImplem->depResolver);
@@ -57,6 +55,8 @@ namespace Simpleton {
 
         mpImplem->gameLoopTimer.Start();
         mpImplem->fpsTimer.Start();
+
+        return true;
     };
 
     void CApp::OnDestroy() {

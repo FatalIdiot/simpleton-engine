@@ -31,7 +31,7 @@ namespace Simpleton {
             std::shared_ptr<IRenderManager> mRenderManager;
             
         protected:
-            virtual void OnInit();
+            virtual bool OnInit();
             virtual void OnUpdate(float dt);
             virtual void OnRender();
             virtual void OnDestroy();

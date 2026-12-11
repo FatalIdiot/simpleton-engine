@@ -88,6 +88,7 @@ namespace Simpleton {
 
     void CEventManager::OnDestroy() {
         *mpLogger << "Event Manager destroy...\n";
+        ClearHandlers();
     }
 
     void CEventManager::OnUpdate() {
@@ -95,13 +96,18 @@ namespace Simpleton {
     }
 
     void CEventManager::CastEvent(const IEvent& event) {
-        for(auto &handler : eventHandlers) {
+        for(auto &handler : mEventHandlers) {
             handler->HandleEvent(event);
         }
     }
 
     void CEventManager::RegisterHandler(IEventHandler *handler) {
         *mpLogger << "Event Manager: registering event handler.\n";
-        eventHandlers.push_back(handler);
+        mEventHandlers.push_back(handler);
+    }
+
+    void CEventManager::ClearHandlers() {
+        *mpLogger << "Event Manager: clearing event handlers.\n";
+        mEventHandlers.clear();
     }
 }
