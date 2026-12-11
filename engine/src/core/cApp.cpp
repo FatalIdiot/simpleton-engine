@@ -19,6 +19,9 @@ namespace Simpleton {
         mpImplem->wWidth = wWidth;
         mpImplem->wHeight = wHeight;
         mpImplem->windowName = windowName;
+
+        mpImplem->logger = std::make_shared<CLogger>();
+        *mpImplem->logger << "Engine constructor...\n";
         
         mpImplem->windowManager = std::make_shared<CWindowManager>();
         mWindowManager = mpImplem->windowManager;
@@ -38,7 +41,6 @@ namespace Simpleton {
     CApp::~CApp() {};
 
     void CApp::OnInit() {
-        mpImplem->logger = std::make_shared<CLogger>();
         *mpImplem->logger << "Engine init...\n";
         mpImplem->isInternalRunning = true;
 
